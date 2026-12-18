@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "stax",
+  "provider": "Stax",
+  "providerUrl": "https://stax.finance",
+  "logo": "logo.png",
+  "demo": {
+    "title": "Buy $25 of the AI Labs basket",
+    "language": "bash",
+    "code": "curl -X POST https://stax.finance/api/v1/baskets/ailabs/buy \\\n  -H 'x-api-key: $STAX_API_KEY' -H 'content-type: application/json' \\\n  -d '{\"wallet\":\"0xYourWallet\",\"amountUsd\":25}'"
+  },
+  "setup": [
+    "Get a free API key at https://stax.finance/developers",
+    "Set STAX_API_KEY in your Bankr environment",
+    "Hold USDG on Robinhood Chain (chain 4663) to buy baskets"
+  ],
+  "install": {
+    "type": "bankr",
+    "repoPath": "stax",
+    "command": "bankr skills install stax"
+  }
+}

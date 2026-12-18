@@ -1,0 +1,29 @@
+{
+  "name": "@staxfinance/plugin-stax",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin for Stax: tokenized stock index baskets on Robinhood Chain. Browse baskets, buy and sell them in one call.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "files": ["dist", "README.md"],
+  "keywords": ["elizaos", "elizaos-plugin", "stax", "robinhood-chain", "tokenized-stocks", "rwa", "index"],
+  "repository": { "type": "git", "url": "https://github.com/ryuvex/stax-agent-kit" },
+  "homepage": "https://stax.finance/developers",
+  "license": "MIT",
+  "scripts": { "build": "tsup src/index.ts --format esm --dts --clean", "dev": "tsup src/index.ts --format esm --dts --watch" },
+  "dependencies": { "viem": "^2.21.0" },
+  "peerDependencies": { "@elizaos/core": "^1.0.0" },
+  "devDependencies": { "@elizaos/core": "^1.0.0", "tsup": "^8.0.0", "typescript": "^5.6.0" },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "STAX_API_KEY": { "type": "string", "description": "Free Stax API key from https://stax.finance/developers", "required": true, "sensitive": true },
+      "STAX_API_URL": { "type": "string", "description": "Stax API base URL", "required": false, "default": "https://stax.finance/api/v1" },
+      "STAX_AUTO_EXECUTE": { "type": "boolean", "description": "If true and EVM_PRIVATE_KEY is set, the agent signs and sends buys/sells from its own wallet. Off by default: the agent returns unsigned transactions instead.", "required": false, "default": false },
+      "STAX_MAX_USD": { "type": "number", "description": "Hard cap per buy in USD when auto-executing", "required": false, "default": 100 },
+      "EVM_PRIVATE_KEY": { "type": "string", "description": "Agent wallet key, only used when STAX_AUTO_EXECUTE=true", "required": false, "sensitive": true },
+      "STAX_RPC_URL": { "type": "string", "description": "Robinhood Chain RPC", "required": false, "default": "https://rpc.mainnet.chain.robinhood.com" }
+    }
+  }
+}
