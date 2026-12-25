@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "test:sdk": "node --experimental-strip-types --test sdk/**/*.test.ts",
     "test:local": "hardhat test mocha test/StaxVault.test.ts test/StaxVaultV2.local.test.ts test/StaxVaultV2.audit.test.ts",
     "test:v2": "hardhat test mocha test/StaxVaultV2.local.test.ts",
     "streams-keeper": "node scripts/monitor/streams-keeper.mjs",
