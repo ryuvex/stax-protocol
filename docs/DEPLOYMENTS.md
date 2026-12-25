@@ -1,7 +1,7 @@
 # Stax deployments (Robinhood Chain mainnet)
 
 Chain: **Robinhood Chain**, chain id **4663** · Explorer: https://robinhoodchain.blockscout.com
-Last checked on-chain: 2026-11-29.
+Last checked on-chain: 2026-12-25.
 
 ## Core contracts
 
@@ -11,6 +11,8 @@ Last checked on-chain: 2026-11-29.
 | StaxVault V1 (original vault, still redeemable) | `0x13045D3Dab253fDB15181C16f135D612fa8546E6` |
 | UnifiedTwapRegistry (current) | `0xdb21d05de573c537faf5e1db083a90f290eb75b0` |
 | UnifiedTwapRegistry (first, used by AMC/NFLX) | `0x13f3ddfdcc264c858b8915cff070704fed97203b` |
+| StaxInKindVault (any-stock baskets) | `0xa629a8cf6206cd01d3fbcb4d41ed5e4074b6475f` |
+| StaxInKindZap (USDG in and out of in-kind baskets) | `0x8f271a341c3512261cb02b4985286675058502f0` |
 | StaxV3RouteValidator | `0xee85b813740730f29fa20d8b7e5ded33a08c6dd5` |
 | User basket factory (community baskets) | `0x1de6a6bD0C62097A7559A29a76e41985558f9918` |
 | StaxStaking | `0x8e31193dB01cEE4be56487394955d46b234d3eCF` |
@@ -28,12 +30,26 @@ Buy-and-burn swaps through a STAX/USDG Uniswap V4 pool (fee 0.25%, tick spacing 
 
 ## Official baskets
 
+### StaxInKindVault
+
+No price feeds: each share is a fixed amount of each stock token, set when the basket was created. Percentages are the
+split at launch and drift with prices.
+
+| ID | Basket | Share token | Holdings at launch |
+|---|---|---|---|
+| 2 | Defense & Space (sDEFENSE) | `0xe2dc392f3553fcb27fd26d95b47a2c57e5247faf` | SPCX 35, LMT 25, BA 20, PLTR 20 |
+| 1 | Internet Natives (sNATIVE) | `0x28cf374908352564694e548a438aa8c98a51bb64` | RDDT 25, RBLX 25, HIMS 25, NET 25 |
+
+### Vault baskets
+
 Weights in percent. **CL** = priced by Chainlink, **TWAP** = priced by an on-chain Uniswap V3 TWAP through the registry.
 
 ### StaxVaultV2
 
 | ID | Basket | Share token | Holdings |
 |---|---|---|---|
+| 12 | Hard Tech (sHARD) | `0x408413ea9903d670df1727b1b91cc816fa3c6c12` | INTC 35, DELL 25, USAR 25, SNDK 15 |
+| 11 | Food & Drink (sFOOD) | `0x417bf86d15e4ea41982f1e5deaf0cce2078668a0` | KO 25, MNST 25, DPZ 25, SBUX 25 |
 | 9 | AI Labs (sAILABS) | `0xa8ad7063b14133ee44f6d8e9af869bc315772e6f` | ANT 30 (TWAP), NVDA 20, MSFT 15, GOOGL 15, AMZN 10, META 10 (CL) |
 | 8 | Crypto Stocks (sCRYPTO) | `0x5e9079a80289c425957b872e356116deb14213a1` | COIN 34, MSTR 33, CRCL 33 (CL) |
 | 7 | AI Infrastructure (sAIINFRA) | `0x76dd3e29467220f767bf3dd54c43e6e5ecb2e5d8` | NVDA 60, ORCL 15, NBIS 12.5, CRWV 12.5 (CL) |
@@ -42,7 +58,7 @@ Weights in percent. **CL** = priced by Chainlink, **TWAP** = priced by an on-cha
 | 4 | Index Blend (sINDEX) | `0xd84d573bbf327dafe6aa437cb73160ce43db3d9d` | SPY 60, QQQ 40 (CL) |
 | 3 | Retail Favorites (sRETAIL) | `0x3d34b99031c214ae907353afdc0efbca850dfe12` | GME 20, PLTR 20, CRCL 20 (CL), AMC 20, NFLX 20 (TWAP) |
 
-IDs 1 and 2 on V2 were single-ticker validation baskets (AMC, NFLX) and are mint-paused.
+ID 10 (Pre-IPO, sPREIPO) exists on-chain but isn't listed in the app. IDs 1 and 2 on V2 were single-ticker validation baskets (AMC, NFLX) and are mint-paused.
 
 ### StaxVault V1
 
